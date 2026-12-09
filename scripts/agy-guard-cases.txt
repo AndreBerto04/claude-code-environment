@@ -1,0 +1,12 @@
+# Casi di test per agy_guard.sh: <deny|pass> <payload PreToolUse di agy>. Eseguiti da scripts/check-skills.sh.
+deny {"toolCall":{"name":"run_command","args":{"CommandLine":"git reset --hard HEAD~1"}}}
+pass {"toolCall":{"name":"run_command","args":{"CommandLine":"git status"}}}
+deny {"toolCall":{"name":"mcp_agy-fast_fast_run_checks","args":{"commands":[{"name":"a","command":"./test.sh"},{"command":"rm -rf ~"}]}}}
+deny {"toolCall":{"name":"mcp_tool","args":{"edits":[{"path":"a.gd"}],"verify":"git clean -fdx"}}}
+deny {"toolCall":{"name":"call_mcp_tool","args":{"ServerName":"agy-fast_fast","Arguments":"{\"commands\":[{\"command\":\"cat .env\"}]}"}}}
+pass {"toolCall":{"name":"mcp_agy-fast_fast_batch_search","args":{"queries":[{"type":"text","pattern":"preload"}]}}}
+pass {"toolCall":{"name":"write_file","args":{"TargetFile":"n.md","CodeContent":"mai git reset --hard"}}}
+pass {"toolCall":{"name":"read_file","args":{"Path":"x"}}}
+pass {"toolCall":{"name":"code_action","args":{"CodeContent":"git reset --hard"}}}
+deny {"toolCall":{"name":"send_command_input","args":{"Input":"rm -rf /"}}}
+pass non json

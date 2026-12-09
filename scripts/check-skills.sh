@@ -88,6 +88,34 @@ if [ -f "$cases" ]; then
   rm -f "${TMPDIR:-/tmp}/check-guard.$$"
 fi
 
+# e2) scripts/agy_guard.sh (adattatore PreToolUse di agy) rispetta scripts/agy-guard-cases.txt (deny -> JSON deny, pass -> output vuoto)
+cases="$ROOT/scripts/agy-guard-cases.txt"
+if [ -f "$cases" ]; then
+  grep -v '^#' "$cases" | while read -r want payload; do
+    # HOME temporaneo: i casi sintetici non finiscono nel log del canary (~/.gemini/agy_guard.log)
+    out=$(printf '%s' "$payload" | HOME="${TMPDIR:-/tmp}" GUARD="$ROOT/.claude/hooks/pre_tool_guard.sh" "$ROOT/scripts/agy_guard.sh")
+    got=pass; [ -n "$out" ] && got=$(printf '%s' "$out" | jq -r .decision)
+    [ "$got" = "$want" ] || echo "$want $payload"
+  done > "${TMPDIR:-/tmp}/check-agy.$$"
+  while read -r line; do err "agy-guard-cases: atteso $line"; done < "${TMPDIR:-/tmp}/check-agy.$$"
+  rm -f "${TMPDIR:-/tmp}/check-agy.$$"
+fi
+
+# e3) post_edit_lint.sh: un .js in un progetto con package.json ma senza eslint locale passa (exit 0)
+t="${TMPDIR:-/tmp}/check-lint.$$"; mkdir -p "$t" && echo '{}' > "$t/package.json" && echo 'x = 1' > "$t/a.js"
+( cd "$t" && jq -cn --arg f "$t/a.js" '{tool_input:{file_path:$f}}' | "$ROOT/.claude/hooks/post_edit_lint.sh" >/dev/null 2>&1 ) \
+  || err "post_edit_lint.sh: exit != 0 su un .js senza eslint locale"
+rm -rf "$t"
+
+# e4) verify_quality_gate.sh: test rossi -> exit 2; dopo un gate passato, Stop senza modifiche al repo -> exit 0 senza rilanciare i test
+t="${TMPDIR:-/tmp}/check-gate.$$"; mkdir -p "$t"
+printf '%s' '{"scripts":{"test":"test -z \"$GATE_FAIL\""}}' > "$t/package.json"
+git -C "$t" init -q && git -C "$t" add -A && git -C "$t" -c user.name=t -c user.email=t@t commit -qm init
+gate() { echo '{"stop_hook_active":false}' | CLAUDE_PROJECT_DIR="$t" "$ROOT/.claude/hooks/verify_quality_gate.sh" >/dev/null 2>&1; echo $?; }
+r1=$(GATE_FAIL=1 gate); r2=$(gate); r3=$(GATE_FAIL=1 gate); touch "$t/nuovo"; r4=$(GATE_FAIL=1 gate)
+[ "$r1$r2$r3$r4" = 2002 ] || err "verify_quality_gate.sh: atteso 2 0 0 2 (rosso, verde, invariato saltato, modificato), ottenuto $r1 $r2 $r3 $r4"
+rm -f "${TMPDIR:-/tmp}/quality-gate.$(cd "$t" && pwd | cksum | cut -d' ' -f1)"; rm -rf "$t"
+
 # i) ~/.claude/settings.json allineato a config/settings.fragment.json (hook e plugin versionati).
 #    Avviso, non errore: il file è dell'utente; il comando di allineamento lo stampa bootstrap.sh.
 frag="$ROOT/config/settings.fragment.json"; live=${CHECK_SKILLS_SETTINGS:-$HOME/.claude/settings.json}

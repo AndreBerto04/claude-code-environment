@@ -1,0 +1,12 @@
+{
+  "setup-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          { "type": "command", "command": "~/claude-environment/scripts/agy_guard.sh", "timeout": 5 }
+        ]
+      }
+    ]
+  }
+}

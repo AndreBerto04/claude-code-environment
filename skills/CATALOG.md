@@ -38,7 +38,7 @@ Non caricato all'avvio. Tutte con `disable-model-invocation: true`: si invocano 
 
 ## In sviluppo upstream (instabili)
 
-- `/chief-of-staff`: Pursue a long-running goal in a single session by co-ordinating subagents.
+- `/chief-of-staff`: Delegate the work to fresh subagents and remember what it taught you in a dated wiki, so the next session picks up the thread.
 - `/claude-handoff`: Hand the current conversation off to a fresh background agent that picks up the work immediately.
 - `/loop-me`: Grill me about specs for the workflows I want to build, within this workspace.
 - `/setup-ts-deep-modules`: Wire dependency-cruiser into a TypeScript repo so each package is a deep module, with implementation hidden in subfolders and reachable only through its entry-point files. User-invoked.

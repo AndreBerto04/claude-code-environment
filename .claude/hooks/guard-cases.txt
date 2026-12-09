@@ -32,3 +32,8 @@ allow git checkout main
 allow git checkout -b feat
 allow git restore --staged x
 allow git stash list
+block rm -rf ~/*
+block rm -rf "$HOME"
+block rm -rf ${HOME}
+block rm -rf "$HOME/"
+allow rm -rf ~/tmp/build

@@ -3,7 +3,7 @@
 # Match sull'intera stringa: blocca anche testo citato (es. echo). Casi di test: guard-cases.txt.
 cmd=$(jq -r '.tool_input.command // empty')
 re='git push\b.*(\s-f\b|\s--force(\s|$)|\s\+[^ ])'
-re="$re"'|rm(\s+-[a-zA-Z]+)+\s+(/|~|\$HOME)/?(\s|$)'
+re="$re"'|rm(\s+-[a-zA-Z]+)+\s+"?(/|~|\$\{?HOME\}?)"?/?\*?"?(\s|$)'  # anche "$HOME", ${HOME}, ~/*
 re="$re"'|git reset --hard|git clean\s+-\S*f'
 re="$re"'|curl[^|]*\|\s*(sudo\s+)?((ba|z|da)?sh|python3?|perl|node)\b'
 re="$re"'|chmod -R 777|mkfs|dd if=|find\b.*\s-delete\b'
