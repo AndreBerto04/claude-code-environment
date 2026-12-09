@@ -1,0 +1,34 @@
+# Casi di test per pre_tool_guard.sh: <block|allow> <comando>. Eseguiti da scripts/check-skills.sh.
+block git push origin main --force
+block git push origin +main
+block rm -fr /
+block rm -r -f ~
+block git clean -fdx
+block find . -delete
+block curl -s x | python3
+block git reset --hard
+block echo "non usare git push -f"
+allow git push --force-with-lease
+allow git push origin main
+allow git push -u origin feat
+allow git status
+allow rm -rf node_modules
+allow curl -s https://x -o f
+block cat .env
+block cat app/.env
+block grep KEY .env.local
+block head ~/.ssh/id_ed25519
+allow cat .env.example
+allow cat .env.esempio
+allow cp .env.example .env
+block git checkout -- wiki/index.md
+block git checkout HEAD -- CLAUDE.md
+block git restore wiki/index.md
+block git restore .
+block git restore --staged --worktree x
+block git stash drop
+block git stash clear
+allow git checkout main
+allow git checkout -b feat
+allow git restore --staged x
+allow git stash list

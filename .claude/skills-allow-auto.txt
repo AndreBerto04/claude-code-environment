@@ -1,0 +1,5 @@
+# Skill globali che il modello può avviare da solo (eccezioni al controllo (f) di check-skills.sh).
+# Una per riga: <nome> <motivo>. Ogni voce costa la sua description in ogni sessione, in tutti i progetti.
+humanizer auto-triggered 10 times during long-form writing (Oct-Nov 2026): prose review while drafting
+video-multimodal-inspect link video da capire o riassumere: attivazione univoca, sola lettura (2026-11-26)
+web-deep-research singola fonte web o GitHub da distillare: sola lettura, distinta da deep-research per più fonti (2026-11-26)
