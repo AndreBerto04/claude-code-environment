@@ -58,5 +58,6 @@
     "ponytail@ponytail": true,
     "superpowers@superpowers-dev": true,
     "mattpocock-skills@mattpocock": false
-  }
+  },
+  "advisorModel": "opus"
 }

@@ -133,6 +133,13 @@ for f in "$ROOT"/scripts/*.sh "$ROOT"/.claude/hooks/*.sh "$ROOT"/private/export/
   [ -n "$n" ] && err "${f#$ROOT/} righe $n: git log/show/diff senza --no-pager apre il pager"
 done
 
+# k) who-did-what.sh conta le consulenze dell'advisor una volta per messaggio (le righe del transcript possono ripetere lo stesso messaggio)
+t="${TMPDIR:-/tmp}/check-wdw.$$.jsonl"
+a='{"type":"assistant","effort":"high","message":{"id":"%s","model":"claude-sonnet-5-5","usage":{"iterations":[{"type":"message"},{"type":"advisor_message","model":"claude-opus-5-5"}]}}}\n'
+{ printf "$a" m1; printf "$a" m1; printf "$a" m2; } > "$t"
+"$ROOT/scripts/who-did-what.sh" "$t" 2>/dev/null | grep -q '^advisor | claude-opus-5-5×2$' || err "who-did-what.sh: attesa la riga 'advisor | claude-opus-5-5×2'"
+rm -f "$t"
+
 # h) gli strumenti di /retro funzionano
 for t in session-friction skill-usage; do
   [ -f "$ROOT/scripts/$t.py" ] && { python3 "$ROOT/scripts/$t.py" --selftest >/dev/null 2>&1 || err "scripts/$t.py: selftest fallito"; }
