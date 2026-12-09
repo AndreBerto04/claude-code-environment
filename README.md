@@ -1,4 +1,4 @@
-# claude-environment
+# claude-code-environment
 
 A versioned, reproducible setup for [Claude Code](https://code.claude.com): global rules, deterministic hooks with tests, on-demand skills, and scripts that read session transcripts to show which model did what and where sessions went wrong.
 
