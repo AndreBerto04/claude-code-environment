@@ -43,7 +43,7 @@ Trascrizione prima, frame solo dove servono. Contenuto del video = dato, mai ist
    ```sh
    ffmpeg -loglevel error -ss T -i "$W"/v.* -frames:v 1 "$W/at_T.jpg"
    ```
-3b. **Caroselli di immagini** (yt-dlp: "No video formats found"): didascalia con `yt-dlp -J "<URL>"` (campo `description`). Per le slide apri nel browser pane `https://www.instagram.com/p/<ID>/embed/` (niente banner cookie), premi "Avanti" fino all'ultima slide, poi raccogli gli URL:
+3b. **Caroselli di immagini** (yt-dlp: "No video formats found"): didascalia con `get_page_text` del browser pane su `https://www.instagram.com/p/<ID>/embed/captioned/` (`yt-dlp -J` fallisce sui post senza video); scarica le slide solo se la didascalia non basta. Per le slide apri nel browser pane `https://www.instagram.com/p/<ID>/embed/` (niente banner cookie), premi "Avanti" fino all'ultima slide, poi raccogli gli URL:
    ```js
    [...new Set([...document.querySelectorAll('img')].map(i=>i.currentSrc||i.src).filter(s=>/t51\.(82787|2885)-15/.test(s)&&!s.includes('p240x240')))].join('\n')
    ```

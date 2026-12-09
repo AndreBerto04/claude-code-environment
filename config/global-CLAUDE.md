@@ -43,6 +43,7 @@ Modifiche a `~/.claude/settings.json` (permessi, hook, plugin): non scriverle, i
 - `~/.Trash` non è leggibile (privacy di macOS): verifica copie e spostamenti (`cmp`, dimensioni) prima di spostare nel Cestino, non dopo.
 - `timeout` non esiste: usa `perl -e 'alarm N; exec @ARGV' <comando>`.
 - Niente `| head` su comandi che possono restare in attesa di una conferma (es. `tailscale funnel`): l'output resta nel buffer e il comando sembra bloccato. Redirigi su file e leggilo.
+- Comandi lanciati dall'utente nel terminale: prima di diagnosticarli leggi lo stato con `read_terminal` (l'output catturato può avere righe vecchie).
 - PDF di testo (paper, documenti): `pdftotext -layout f.pdf <scratchpad>/f.txt` e leggi il `.txt` (~3x meno token, misurato); `Read` sul PDF solo per figure, tabelle complesse o scansioni (testo vuoto).
 - Mac sveglio a coperchio chiuso: dai all'utente `lid-awake <durata>` (es. `3h`; `scripts/lid-awake.sh`, chiede `sudo`), con alimentatore collegato; non lanciarlo tu.
 

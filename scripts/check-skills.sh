@@ -124,6 +124,15 @@ if [ -f "$frag" ] && [ -f "$live" ]; then
   [ -n "$d" ] && echo "check-skills: avviso: ~/.claude/settings.json diverge da config/settings.fragment.json su: $d (comando: scripts/bootstrap.sh)" >&2
 fi
 
+# j) script lanciati anche da terminale: niente comandi che diventano interattivi solo con un TTY (nelle sessioni agent passano)
+for f in "$ROOT"/scripts/*.sh "$ROOT"/.claude/hooks/*.sh "$ROOT"/private/export/*.sh; do
+  [ -f "$f" ] || continue
+  n=$(grep -nE '\brm -[rR]( |$)' "$f" | grep -v '^[0-9]*:[[:space:]]*#' | cut -d: -f1 | paste -sd' ' -)
+  [ -n "$n" ] && err "${f#$ROOT/} righe $n: rm ricorsivo senza -f chiede conferma sui file in sola lettura"
+  n=$(grep -nE '\bgit( -C [^ ]+)? (log|show|diff)\b' "$f" | grep -vE -- '^[0-9]*:[[:space:]]*#|--no-pager|--quiet|\||>|\$\(' | cut -d: -f1 | paste -sd' ' -)
+  [ -n "$n" ] && err "${f#$ROOT/} righe $n: git log/show/diff senza --no-pager apre il pager"
+done
+
 # h) gli strumenti di /retro funzionano
 for t in session-friction skill-usage; do
   [ -f "$ROOT/scripts/$t.py" ] && { python3 "$ROOT/scripts/$t.py" --selftest >/dev/null 2>&1 || err "scripts/$t.py: selftest fallito"; }
