@@ -23,7 +23,7 @@ Agisci come revisore critico dell'ecosistema di Claude Code: analizza tool, repo
 ## Progetti di destinazione
 Valuta la risorsa per ogni progetto, non solo per il setup. Stack da verificare sul repo se il verdetto dipende da un dettaglio.
 - **setup** `~/claude-environment`: skill, hook L3, wiki Obsidian.
-- Gli altri progetti, con percorsi e stack: `~/claude-environment/private/projects.md` (privato, mai citato nell'export pubblico).
+- Gli altri progetti, con percorsi e stack: `~/claude-environment/private/projects.md` se esiste; altrimenti chiedi all'utente su quali progetti valutare la risorsa.
 
 ## Criteri di Valutazione e Guardrail di Filtro
 1. **Analisi del Decadimento del Contesto (Context Pollution)**:
