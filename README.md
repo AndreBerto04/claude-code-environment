@@ -23,7 +23,7 @@ Four layers, described in [ADR 0001](docs/adr/0001-architettura-4-livelli.md):
 |---|---|
 | `.claude/hooks/pre_tool_guard.sh` | Blocks destructive shell commands (force push, `rm -rf ~`, `git reset --hard`, piping `curl` into a shell, reading `.env` or SSH keys). 33 test cases in `guard-cases.txt` |
 | `.claude/hooks/verify_quality_gate.sh` | Runs the project's tests (npm, pytest, cargo, go) when Claude ends a turn and sends failures back |
-| `scripts/check-skills.sh` | 9 consistency checks, run at pre-commit and by the quality gate: skill names, broken symlinks, dormant skills and no tool calls to them, documented opt-in skills, wiki links, guard test cases, settings drift, self-tests of the analysis scripts |
+| `scripts/check-skills.sh` | 9 consistency checks, run at pre-commit and by the quality gate: skill names, broken symlinks, dormant-skill enforcement (`disable-model-invocation`, no Skill-tool calls to dormant skills), documented opt-in skills, wiki links, guard test cases, settings drift, self-tests of the analysis scripts |
 | `scripts/who-did-what.sh` | Model and effort of every assistant turn, main session and each subagent, read from the transcripts |
 | `scripts/session-friction.py` | Friction signals in a session (errors with the command that caused them, denials, blocks); used by `/retro` |
 | `scripts/skill-usage.py` | Real invocations of each skill across all transcripts, to prune unused ones |
@@ -50,6 +50,15 @@ git clone https://github.com/AndreBerto04/claude-code-environment ~/claude-envir
 ```
 
 `bootstrap.sh` never overwrites real files. Optional vendor skills ([claude-obsidian](https://github.com/AgriciDaniel/claude-obsidian), [ego-lite](https://github.com/citrolabs/ego-lite), [ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)) are linked only when cloned under `~/.claude/vendor/`; otherwise the script lists them and continues. Global hooks and plugins live in `config/settings.fragment.json`: when `~/.claude/settings.json` differs, the script prints the merge command (with backup) instead of editing it. Requirements: `jq`, `git`, `python3`.
+
+## Verify (without installing)
+
+```sh
+git clone https://github.com/AndreBerto04/claude-code-environment && cd claude-code-environment
+CHECK_SKILLS_GLOBAL=/nonexistent CHECK_SKILLS_SETTINGS=/nonexistent ./scripts/check-skills.sh && echo ok
+```
+
+Runs the consistency checks, the 33 command-guard test cases and the analysis scripts' self-tests on the clone only. The two variables keep it from inspecting your own `~/.claude/` skills and settings; nothing is written there.
 
 ## License
 
